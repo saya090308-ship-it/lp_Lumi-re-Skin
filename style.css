@@ -1,0 +1,76 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+picture {
+  height: 0;
+  font-size: 0;
+}
+
+picture > source {
+  width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+picture > img {
+  width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+.ctaBase {
+  position: relative;
+}
+
+.ctaPosition {
+  position: absolute;
+  bottom: 40px;
+  z-index: 10;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.ctaPosition.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cta {
+  display: block;
+  width: 40%;
+  height: auto;
+  margin: auto;
+  transition: 0.3s;
+}
+
+.cta:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
+}
+
+.cta:active {
+  transform: scale(0.98);
+  transition: 0.1s;
+}
+
+.cta img {
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 3px 20px rgba(2, 2, 2, 0.3);
+}
+
+@media screen and (max-width: 768px), print {
+  .ctaPosition {
+    bottom: 30px;
+  }
+
+  .cta {
+    width: 80%;
+    height: auto;
+  }
+}
